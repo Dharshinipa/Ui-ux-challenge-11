@@ -1,0 +1,49 @@
+# Challenge #11 — Bottom Navigation Bar (BNB) for Mobile
+
+Design a **simple bottom navigation bar** with **icons + labels** for:
+**Search, Home, Profile, Maps**.
+
+---
+
+## 🎯 Goal (Clarity)
+- Provide **clear, always-visible** primary navigation.
+- Ensure **tap-friendly** targets and **readable labels**.
+- Maintain **visual consistency** (spacing, color, icon style).
+- Support **active state** feedback and **safe-area** insets.
+
+---
+
+## 🔩 Anatomy
+1. **Container / Bar** (fixed to bottom, respects safe area)
+2. **Nav Item** (Icon + Label stacked vertically)
+3. **States**: Inactive, **Active** (highlight), Disabled (optional)
+4. **Optional**: Notification badge (for Profile/Maps)
+
+---
+
+## 📐 Key Specs (Mobile)
+| Element                | Spec                                                                 |
+|------------------------|----------------------------------------------------------------------|
+| Bar height             | **64–72 px** (Android ~56–64 dp; iOS ≥ 64 px incl. safe area)       |
+| Safe area (iOS)        | Keep **16–24 px** above home indicator; bar sits above it            |
+| Item width             | **Equal distribution** (4 items = 25% each)                          |
+| Icon graphic size      | **24 × 24 px** (consistent set, stroke/filled coherent)             |
+| Touch target           | **≥ 44 × 44 px** per item                                            |
+| Label                  | **12–14 px**, Medium/Regular; 1 line, ellipsis if needed            |
+| Spacing (icon↔label)   | **4–8 px**                                                           |
+| Active indicator       | Color change **and/or** 2–3 px top bar or filled icon               |
+| Grid                   | **8-pt** spacing: 4, 8, 12, 16, 24…                                  |
+
+> Follow the **Sizing & Labels** lesson: 24 px icon graphics, but keep tap targets at least 44×44 px.
+
+---
+
+## 🎨 Design Tokens (example)
+```text
+--color-bg: #FFFFFF
+--color-text: #0F172A
+--color-muted: #64748B
+--color-primary: #2563EB
+--color-border: rgba(2,6,23,0.08)
+--shadow-elev-1: 0 6px 24px rgba(2,6,23,0.06)
+--badge: #EF4444
